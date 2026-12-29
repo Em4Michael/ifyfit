@@ -10,7 +10,7 @@ import type { Locale } from '@/lib/i18n';
 
 export function Providers({ children, locale, currency }: { children: ReactNode; locale: Locale; currency: Currency }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
       <MotionConfig reducedMotion="user">
         <PrefsProvider locale={locale} currency={currency}>
           <AuthProvider>
