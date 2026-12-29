@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #fce7ef;
+  --fg: #111012;
+  --muted: #5f5a60;
+  --line: #e9e4e7;
+  --accent: #c2185b;
+  --accent-fg: #ffffff;
+  --gold: #c9a227;
+  --gold-text: #7a5c12;
+  --danger: #a32d2d;
+  --success: #24704a;
+  --chart: #c2185b;
+}
+.dark {
+  --bg: #111012;
+  --surface: #1a181b;
+  --tint: #33202a;
+  --fg: #f6f3f5;
+  --muted: #b3acb2;
+  --line: #332f35;
+  --accent: #f48fb1;
+  --accent-fg: #111012;
+  --gold: #c9a227;
+  --gold-text: #e0c164;
+  --danger: #f19a9a;
+  --success: #8fd0a8;
+  --chart: #d95784;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-chart: var(--chart);
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --shadow-soft: 0 18px 40px -24px rgb(23 18 16 / 0.35);
+}
+
+@layer base {
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 750; font-stretch: 108%; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  ::selection { background: var(--tint); color: var(--fg); }
+  button:not(:disabled), summary, select { cursor: pointer; }
+}
+
+@utility container-page { margin-inline: auto; width: 100%; max-width: 78rem; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+@utility eyebrow { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-text); }
+@utility prose-page { & h2 { font-size: 1.75rem; margin-top: 2.5rem; margin-bottom: 0.75rem; } & p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; } }
+
+/* Overlays (Radix sets data-state). */
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes slide-in { from { transform: translateX(100%); } }
+@keyframes slide-out { to { transform: translateX(100%); } }
+.overlay[data-state='open'] { animation: fade-in 200ms ease-out; }
+.overlay[data-state='closed'] { animation: fade-out 180ms ease-in; }
+.drawer[data-state='open'] { animation: slide-in 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+.drawer[data-state='closed'] { animation: slide-out 220ms ease-in; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
